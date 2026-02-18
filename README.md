@@ -23,37 +23,37 @@ An advanced automated testing framework that uses AI agents to investigate test 
 ### High-Level Design
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│                        Test Execution Layer                       │
+┌─────────────────────────────────────────────────────────────────┐
+│                        Test Execution Layer                     │
 │  ┌────────────┐      ┌──────────────┐      ┌─────────────┐      │
 │  │  Pytest    │─────▶│  Playwright  │─────▶│   Browser   │      │
 │  │  Runner    │      │   Fixtures   │      │   (Firefox) │      │
 │  └────────────┘      └──────────────┘      └─────────────┘      │
-└────────────────────────────────┬─────────────────────────────────┘
+└────────────────────────────────┬────────────────────────────────┘
                                  │ (failure detected)
                                  ↓
-┌──────────────────────────────────────────────────────────────────┐
-│                    Failure Detection Layer                        │
+┌─────────────────────────────────────────────────────────────────┐
+│                    Failure Detection Layer                      │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │  pytest_runtest_makereport Hook (conftest.py)           │   │
+│  │  pytest_runtest_makereport Hook (conftest.py)            │   │
 │  │  • Intercepts test execution phase                       │   │
 │  │  • Captures failure metadata (error, URL, test name)     │   │
 │  │  • Triggers investigation pipeline                       │   │
 │  └──────────────────────────────────────────────────────────┘   │
-└────────────────────────────────┬─────────────────────────────────┘
+└────────────────────────────────┬────────────────────────────────┘
                                  ↓
-┌──────────────────────────────────────────────────────────────────┐
-│                   Analysis & Categorization Layer                 │
+┌─────────────────────────────────────────────────────────────────┐
+│                   Analysis & Categorization Layer               │
 │  ┌──────────────────────────────────────────────────────────┐   │
 │  │  Failure Analyzer (failure_analyzer.py)                  │   │
 │  │  • Regex-based error pattern matching                    │   │
 │  │  • Categorizes: selector, timeout, assertion, generic    │   │
 │  │  • Routes to specialized investigation handlers          │   │
 │  └──────────────────────────────────────────────────────────┘   │
-└────────────────────────────────┬─────────────────────────────────┘
+└────────────────────────────────┬────────────────────────────────┘
                                  ↓
-┌──────────────────────────────────────────────────────────────────┐
-│                      AI Investigation Layer                       │
+┌─────────────────────────────────────────────────────────────────┐
+│                      AI Investigation Layer                     │
 │  ┌──────────────────────────────────────────────────────────┐   │
 │  │  Pydantic AI Agent (mcp_bridge.py)                       │   │
 │  │  ┌────────────────────────────────────────────────────┐  │   │
@@ -63,7 +63,7 @@ An advanced automated testing framework that uses AI agents to investigate test 
 │  │  │  • Output Schema: SelectorInvestigation (Pydantic) │  │   │
 │  │  │  • Validation: Type-safe structured responses      │  │   │
 │  │  └────────────────────────────────────────────────────┘  │   │
-│  │                            ↓                              │   │
+│  │                            ↓                             │   │
 │  │  ┌────────────────────────────────────────────────────┐  │   │
 │  │  │  MCP Server Integration                            │  │   │
 │  │  │  • Browser DOM inspection via Playwright MCP       │  │   │
@@ -71,15 +71,15 @@ An advanced automated testing framework that uses AI agents to investigate test 
 │  │  │  • Accessibility tree traversal                    │  │   │
 │  │  └────────────────────────────────────────────────────┘  │   │
 │  └──────────────────────────────────────────────────────────┘   │
-└────────────────────────────────┬─────────────────────────────────┘
+└────────────────────────────────┬────────────────────────────────┘
                                  ↓
-┌──────────────────────────────────────────────────────────────────┐
-│                        Output Layer                               │
-│  • Structured JSON with 3 ranked selector alternatives            │
-│  • Stability scores (1-10 scale)                                  │
-│  • Architectural reasoning for each suggestion                    │
-│  • Best practice recommendations                                  │
-└──────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│                        Output Layer                             │
+│  • Structured JSON with 3 ranked selector alternatives          │
+│  • Stability scores (1-10 scale)                                │
+│  • Architectural reasoning for each suggestion                  │
+│  • Best practice recommendations                                │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ### Key Architectural Decisions
@@ -106,7 +106,7 @@ An advanced automated testing framework that uses AI agents to investigate test 
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.11+ | Node.js 18+ | OpenAI API key
