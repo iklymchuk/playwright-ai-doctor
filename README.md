@@ -1,6 +1,6 @@
 # AI-Powered Self-Healing Test Automation
 
-**Intelligent test failure investigation using Pydantic AI, OpenAI GPT-4, and Model Context Protocol (MCP)**
+**Intelligent test failure investigation using Pydantic AI, OpenAI GPT model, and Model Context Protocol (MCP)**
 
 An advanced automated testing framework that uses AI agents to investigate test failures in real-time, analyze root causes, and suggest robust selector alternatives—reducing manual debugging time by 90%.
 
@@ -27,7 +27,7 @@ An advanced automated testing framework that uses AI agents to investigate test 
 │                        Test Execution Layer                     │
 │  ┌────────────┐      ┌──────────────┐      ┌─────────────┐      │
 │  │  Pytest    │─────▶│  Playwright  │─────▶│   Browser   │      │
-│  │  Runner    │      │   Fixtures   │      │   (Firefox) │      │
+│  │  Runner    │      │   Fixtures   │      │             │      |
 │  └────────────┘      └──────────────┘      └─────────────┘      │
 └────────────────────────────────┬────────────────────────────────┘
                                  │ (failure detected)
@@ -58,7 +58,7 @@ An advanced automated testing framework that uses AI agents to investigate test 
 │  │  Pydantic AI Agent (mcp_bridge.py)                       │   │
 │  │  ┌────────────────────────────────────────────────────┐  │   │
 │  │  │  Agent Configuration:                              │  │   │
-│  │  │  • Model: OpenAI GPT-4o-mini                       │  │   │
+│  │  │  • Model: OpenAI GPT                               │  │   │
 │  │  │  • System Prompt: Test automation expert persona   │  │   │
 │  │  │  • Output Schema: SelectorInvestigation (Pydantic) │  │   │
 │  │  │  • Validation: Type-safe structured responses      │  │   │
