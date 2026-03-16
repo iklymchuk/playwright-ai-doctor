@@ -360,10 +360,4 @@ Extensible categorization system learns from historical failures (future: ML cla
 
 ---
 
-## License
-
-MIT License
-
----
-
 <h4 style="text-align:center;">Built with ❤️ by Ivan Klymchuk</h4>
